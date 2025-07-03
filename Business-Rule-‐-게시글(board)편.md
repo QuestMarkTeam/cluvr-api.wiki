@@ -1,5 +1,54 @@
+# 📌 게시글 entity
+## Indexing
+	index name = "idx_id", columnList = "id, is_deleted",
+	index name = "idx_category", columnList = "category, is_deleted"
+게시글 하나를 조회할 때 삭제 상태가 아닌 것만 조회하는 단건 조회,
+그리고 카테고리 조건과 삭제 상태가 아닌 것만 조회하는 카테고리 목록 조회입니다.
+조회 성능을 높이기 위해 인덱스를 도입했습니다.
 
-# 📌게시글(board) 생성
+## columns
+```
+// id는 autoIncrement입니다.
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "user_id", nullable = false)
+	private User user;
+
+// 게시글에는 질문(Question)과 자유(CHITCHAT)가 있습니다. 채택은 질문에서 할 수 있습니다.
+	@Enumerated(EnumType.STRING)
+	@Column(nullable = false)
+	private BoardType boardType;
+
+	@Enumerated(EnumType.STRING)
+	@Column(nullable = false)
+	private CategoryType category;
+
+	@Column(nullable = false)
+	private String title;
+
+	@Column(nullable = false)
+	private String content;
+
+// 게시글에는 채택할 수 있는 기능이 있습니다. 만약 댓글 하나를 채택했을 경우 true, 채택 하지 않았을 시 false입니다. 채택은 질문에서 할 수 있습니다.
+	@Column(nullable = false, name = "is_selected")
+	private boolean isSelected;
+
+	@Column(nullable = false)
+	private int clover;
+
+//게시글 생성 시 항상 false입니다.
+	@Column(nullable = false, name = "is_deleted")
+	private boolean isDeleted;
+
+//게시글 생성 시 항상 조회 수는 항상 0부터 시작합니다.
+	@Column(nullable = false, name = "view_count")
+	private long viewCount;
+```
+
+# 📌 게시글(board) 생성
 ## ✅ 요청 정보
 - Method: POST
 - URL: {{공통URL}}/api/boards
