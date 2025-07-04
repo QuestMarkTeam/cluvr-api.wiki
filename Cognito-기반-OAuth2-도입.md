@@ -142,8 +142,3 @@ cognito:
 3. id_token (Cognito JWT) 및 access/refresh token 확인  
 
 ---
-
-## 9. 참고 링크
-- AWS Cognito OAuth 설정 가이드  
-- Spring Security OAuth2 Client & Resource Server 레퍼런스  
-- Google OAuth2 프로토콜 문서  
