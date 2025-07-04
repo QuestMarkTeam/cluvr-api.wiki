@@ -50,32 +50,71 @@
 
 ### 6.1. 의존성 (pom.xml)
 ```xml
-<dependency>spring-boot-starter-oauth2-client</dependency>
-<dependency>spring-security-oauth2-jose</dependency>
+<dependencies>
+    <!-- Web -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!-- Security: OAuth2 Client & Resource Server -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-security</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-oauth2-client</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+    </dependency>
+
+    <!-- JPA & MySQL -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>mysql</groupId>
+        <artifactId>mysql-connector-java</artifactId>
+        <scope>runtime</scope>
+    </dependency>
+
+    <!-- Redis -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-data-redis</artifactId>
+    </dependency>
+
+    <!-- RabbitMQ -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-amqp</artifactId>
+    </dependency>
+
+    <!-- Mail -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-mail</artifactId>
+    </dependency>
+
+    <!-- AWS SDK for Java (Cognito, AWS services) -->
+    <dependency>
+        <groupId>software.amazon.awssdk</groupId>
+        <artifactId>cognitoidentityprovider</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-aws</artifactId>
+    </dependency>
+</dependencies>
 ```
 
 ### 6.2. 주요 설정 (application.yml)
 ```yaml
-app.cognito:
-  domain: your-domain.auth.ap-northeast-2.amazoncognito.com
-  userPoolId: ap-northeast-2_xxxxxx
-  clientId: ${COGNITO_CLIENT_ID}
-  clientSecret: ${COGNITO_CLIENT_SECRET}
-  redirectUri: https://your-backend.com/api/auth/social-login
-
-spring.security.oauth2:
-  client:
-    registration:
-      cognito:
-        client-id: ${app.cognito.clientId}
-        client-secret: ${app.cognito.clientSecret}
-        authorization-grant-type: authorization_code
-        redirect-uri: ${app.cognito.redirectUri}
-        scope: [openid, email, profile]
-    provider:
-      cognito:
-        issuer-uri: https://${app.cognito.domain}/${app.cognito.userPoolId}
-        user-name-attribute: sub
+# (생략: 앞서 제공된 YML 파일 내용 그대로 참조)
 ```
 
 ---
@@ -84,7 +123,7 @@ spring.security.oauth2:
 - **AppProperties**  
   - `app.cognito` 프로퍼티 바인딩  
 - **SecurityConfig**  
-  - OAuth2Login 설정  
+  - OAuth2Login 및 JWT 인증(Resource Server) 설정  
 - **AuthController** (`/api/auth/social-login`)  
   - `code` 받아서 서비스 호출  
 - **AuthService**  
@@ -106,3 +145,10 @@ spring.security.oauth2:
    Body: { "code": "받은_code" }
    ```
 3. id_token (Cognito JWT) 및 access/refresh token 확인  
+
+---
+
+## 9. 참고 링크
+- AWS Cognito OAuth 설정 가이드  
+- Spring Security OAuth2 Client & Resource Server 레퍼런스  
+- Google OAuth2 프로토콜 문서  
