@@ -48,73 +48,68 @@
 
 ## 6. Spring Boot 설정 요약
 
-### 6.1. 의존성 (pom.xml)
-```xml
-<dependencies>
-    <!-- Web -->
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-web</artifactId>
-    </dependency>
+### 6.1. 의존성 (build.gradle)
+```gradle
+dependencies {
+    // Web
+    implementation 'org.springframework.boot:spring-boot-starter-web'
 
-    <!-- Security: OAuth2 Client & Resource Server -->
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-security</artifactId>
-    </dependency>
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-oauth2-client</artifactId>
-    </dependency>
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
-    </dependency>
+    // Security: OAuth2 Client & Resource Server
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-client'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
 
-    <!-- JPA & MySQL -->
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-data-jpa</artifactId>
-    </dependency>
-    <dependency>
-        <groupId>mysql</groupId>
-        <artifactId>mysql-connector-java</artifactId>
-        <scope>runtime</scope>
-    </dependency>
+    // JPA & MySQL
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    runtimeOnly 'mysql:mysql-connector-java'
 
-    <!-- Redis -->
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-data-redis</artifactId>
-    </dependency>
+    // Redis
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
 
-    <!-- RabbitMQ -->
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-amqp</artifactId>
-    </dependency>
+    // RabbitMQ
+    implementation 'org.springframework.boot:spring-boot-starter-amqp'
 
-    <!-- Mail -->
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-mail</artifactId>
-    </dependency>
+    // Mail
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
 
-    <!-- AWS SDK for Java (Cognito, AWS services) -->
-    <dependency>
-        <groupId>software.amazon.awssdk</groupId>
-        <artifactId>cognitoidentityprovider</artifactId>
-    </dependency>
-    <dependency>
-        <groupId>org.springframework.cloud</groupId>
-        <artifactId>spring-cloud-starter-aws</artifactId>
-    </dependency>
-</dependencies>
+    // AWS SDK for Cognito & AWS services
+    implementation 'software.amazon.awssdk:cognitoidentityprovider'
+    implementation 'org.springframework.cloud:spring-cloud-starter-aws'
+}
 ```
 
 ### 6.2. 주요 설정 (application.yml)
 ```yaml
-# (생략: 앞서 제공된 YML 파일 내용 그대로 참조)
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://cognito-idp.us-west-2.amazonaws.com/${USER_POOL_ID}
+          jwk-set-uri: https://cognito-idp.us-west-2.amazonaws.com/${USER_POOL_ID}/.well-known/jwks.json
+      client:
+        registration:
+          cognito:
+            client-id: ${CLIENT_ID}
+            client-secret: ${CLIENT_SECRET}
+            client-name: cluvr-user-pool
+            provider: cognito
+            authorization-grant-type: authorization_code
+            redirect-uri: ${COGNITO_REDIRECT_URI}
+            scope:
+              - openid
+              - email
+              - profile
+        provider:
+          cognito:
+            issuer-uri: https://cognito-idp.us-west-2.amazonaws.com/${USER_POOL_ID}
+            user-name-attribute: sub
+
+cognito:
+  userPoolId: ${USER_POOL_ID}
+  clientId: ${CLIENT_ID}
+  clientSecret: ${CLIENT_SECRET}
+  jwkSetUri: https://cognito-idp.us-west-2.amazonaws.com/${USER_POOL_ID}/.well-known/jwks.json
 ```
 
 ---
