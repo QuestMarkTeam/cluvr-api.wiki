@@ -57,12 +57,6 @@ ApplicationForm은 클럽 가입 시 사용자가 제출하는 다양한 신청 
 
 ---
 
-# 3. API 기능 (ProblemFormController / SubmissionFormController)
-
-물론이지! 아래는 `ApplicationForm` 관련 API 명세를 **ClubController 양식**과 똑같이 맞춘 내용이야. 두 가지 유형의 가입 양식이 있으니까, 각각 나눠서 정리했어:
-
----
-
 # 3. ProblemForm API 기능 (ProblemFormController)
 
 ## 1) 문제 양식 생성 (ProblemForm)
