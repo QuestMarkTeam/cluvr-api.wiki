@@ -1,4 +1,4 @@
-# 1. 📌 프로젝트 소개 (Project Overview)
+# 1. 📌 프로젝트 소개 (Project Overview) 
 
 ## 프로젝트 개요
 
