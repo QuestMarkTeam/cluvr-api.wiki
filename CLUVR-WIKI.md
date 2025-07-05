@@ -1,4 +1,4 @@
-# 1. 📌 프로젝트 소개 (Project Overview)
+# 1. 📌 프로젝트 소개 (Project Overview) 
 
 ## 프로젝트 개요
 
@@ -30,7 +30,7 @@
 
 － ERD 링크: (추후 정리해서 넣겠습니다.)
 
-![ERE Diagram](https://github.com/user-attachments/assets/0a3c1766-9e6e-4842-9a51-7e5e8382dc6f)
+![ERE Diagram]()
 
 ## 기술 스택 
 
@@ -92,10 +92,10 @@
 
 - [비즈니스규칙-Board](Business-Rule-‐-게시글(board)편)
 
-
-
 # 4. 기술적 의사 결정 및 성능 개선 사례
 
+- [OpenAI-배치-성능-개선](OpenAI API 기반 TIL 자동 피드백 시스템–배치 성능 개선)
 
 # 5. 트러블 슈팅 
 
+- [동시성제어-트러블슈팅](Redisson Lock을 이용한 클럽 즉시 가입 동시성 문제 해결)
