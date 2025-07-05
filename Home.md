@@ -30,7 +30,7 @@
 
 － ERD 링크: (추후 정리해서 넣겠습니다.)
 
-![ERE Diagram]()
+![ERE Diagram](https://github.com/user-attachments/assets/0a3c1766-9e6e-4842-9a51-7e5e8382dc6f)
 
 ## 기술 스택 
 
