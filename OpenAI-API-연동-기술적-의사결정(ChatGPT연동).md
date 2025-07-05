@@ -10,7 +10,7 @@ OpenAI API를 Spring Boot 환경에서 연동하기 전, 반드시 이해하고 
 
    -> 참고한 공식 문서: [Open AI 공식 문서](https://platform.openai.com/docs/overview)
 
-- 대표적으로 과거와 현재가 다른 부분은 **`system` 이었던 프롬프트가 `developer`**로 변경되었다는 점입니다.
+- 대표적으로 과거와 현재가 다른 부분은 `system` 이었던 프롬프트의 role 이 `developer` 로 변경되었다는 점입니다.
 
 ---
 
