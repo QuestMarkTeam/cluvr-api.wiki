@@ -2,11 +2,14 @@
 
 OpenAI API를 Spring Boot 환경에서 연동하기 전, 반드시 이해하고 준비해야 할 내용입니다.
 
-- 참고한 블로그: [[Java Spring Boot 환경에서 ChatGPT API 활용하기](https://adjh54.tistory.com/372)](https://adjh54.tistory.com/372)
+- 참고한 블로그: [Java Spring Boot 환경에서 ChatGPT API 활용하기](https://adjh54.tistory.com/372)
     
    -> 해당 블로그는 2023년도 게시글로, OpenAI API가 계속 업데이트되고 있으므로 공식 문서 확인이 필요합니다.
     
 - OpenAI 최신 모델과 프롬프트 형식은 공식 문서를 참고하여 맞춰야 합니다.
+
+   -> 참고한 공식 문서: [Open AI 공식 문서](https://platform.openai.com/docs/overview)
+
 - 대표적으로 과거와 현재가 다른 부분은 **`system` 이었던 프롬프트가 `developer`**로 변경되었다는 점입니다.
 
 ---
