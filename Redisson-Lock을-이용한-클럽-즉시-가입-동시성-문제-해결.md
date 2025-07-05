@@ -1,5 +1,3 @@
-# Redisson Lock을 이용한 클럽 즉시 가입 동시성 문제 해결 
-
 ## ❓ 문제 정의
 
 - 서비스 내 클럽 즉시 가입 기능에서 **동시 요청이 들어오면 중복 가입 요청이 생성되는 문제**가 발생했습니다.
@@ -224,6 +222,7 @@ if (isLocked && lock.isHeldByCurrentThread()) {
 ![image](https://github.com/user-attachments/assets/fe819e28-b196-43f8-8aa0-02505403f871)
     
 </details>
+
 ---
 
 ### 💬 회고 및 개선 포인트 (Reflection)
