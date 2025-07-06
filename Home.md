@@ -89,11 +89,21 @@
 
 - [협업 가이드](Convention)
 
-# 3. 비즈니스 규칙 (Business Rule)
+# 3. 도메인 개요 및 주요 기능 정리
 
-- [비즈니스규칙-Board](Business-Rule-‐-게시글(board)편)
+- [User 도메인](유저(User)-도메인-개요-및-주요-기능-정리)
+- [Auth 도메인-인증인가](인증 인가(Auth)-도메인-개요-및-주요-기능-정리)
+- [Board 도메인](Business-Rule-‐-게시글(board)편)
+- [Club 도메인](클럽(Club)-도메인-개요-및-주요-기능-정리)
+- [Join Request](클럽-가입(Join Request)-도메인-개요-및-주요-기능-정리)
+- [Application Form 도메인](문제-양식-및-가입-양식(ApplicationForm)-도메인-개요-및-주요-기능-정리)
+- [Notice 도메인](클럽-공지사항(Notice)-도메인-개요-및-주요-기능-정리)
 
-# 4. 기술적 의사 결정 및 성능 개선 사례
+# 4. 비즈니스 규칙 (Business Rule)
+
+
+# 5. 기술적 의사 결정 및 성능 개선 사례
+
 
 ## 기술적 의사결정
 - [OpenAI API 연동 기술적 의사결정](OpenAI-API-연동-기술적-의사결정(ChatGPT연동))
@@ -102,6 +112,6 @@
 ## 성능개선 사례
 - [OpenAI 배치 성능 개선](OpenAI-API-기반-TIL-자동-피드백-시스템–배치-성능-개선)
 
-# 5. 트러블 슈팅 
+# 6. 트러블 슈팅 
 
 - [동시성제어 트러블슈팅](Redisson-Lock을-이용한-클럽-즉시-가입-동시성-문제-해결)
