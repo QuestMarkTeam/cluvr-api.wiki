@@ -172,9 +172,13 @@
 
 ## 4) 도메인 모델 및 ERD
 
-－ ERD 링크: (추후 정리해서 넣겠습니다.)
+－ ERD 링크: [(cluvr.dbdiagram.io)](https://dbdiagram.io/d/cluvr-686734f9f413ba350838f022)
+
+<details> <summary> ERD Diagram </summary>
 
 ![ERE Diagram](https://github.com/user-attachments/assets/bca4eb45-c047-4ac1-b79c-90a0d12c0206)
+
+</details>
 
 ## 5) 기술 스택 (API 서버 기준)
 
