@@ -33,9 +33,7 @@
 ![ERE Diagram](https://github.com/user-attachments/assets/bca4eb45-c047-4ac1-b79c-90a0d12c0206)
 
 
-## 기술 스택 
-
-- API 서버 기준입니다.
+## 기술 스택 (API 서버 기준)
 
 ### 🛠️ Backend
 
