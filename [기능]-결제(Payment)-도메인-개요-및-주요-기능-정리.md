@@ -1,3 +1,5 @@
+
+![Untitled diagram _ Mermaid Chart-2025-07-06-164849](https://github.com/user-attachments/assets/b86c6c4b-d777-4d9c-aac4-8644b05042f4)
 <html>
 <body>
 <!--StartFragment--><h1 data-start="119" data-end="149">💳 결제 시스템 (Toss Payments 기반)</h1>
