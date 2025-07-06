@@ -18,11 +18,11 @@
 
 # 2. 전체 구조 및 탐색 가이드
 
-## 1) 시스템 플로우
+## 1) 서비스 플로우 (유저 플로우)
 
 ![시스템 플로우](https://github.com/user-attachments/assets/049c24c1-16a0-40b3-9b23-e756ed906bee)
 
-## 2) 클래스 구조
+## 2) 클래스 다이어그램
 
 <details> <summary> Auth </summary>
 
