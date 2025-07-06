@@ -28,18 +28,15 @@
 
 ![Auth _ Mermaid Chart-2025-07-06-095959](https://github.com/user-attachments/assets/dee83679-1dd0-4625-9967-1ca9a9ee343f)
 
-| 클래스                              | 설명                        |
-| -------------------------------- | ------------------------- |
-| `AuthController`                 | 인증 관련 API                 |
-| `AuthService`                    | 인증 서비스 인터페이스              |
-| `AuthServiceImpl`                | 인증 비즈니스 로직 구현체            |
-| `AuthUser`                       | 로그인된 유저 정보 보관             |
-| `AuthenticationArgumentResolver` | 컨트롤러 파라미터에서 `AuthUser` 추출 |
-| `AuthenticationException`        | 인증 실패 예외 처리               |
-| `JwtUtil`                 | JWT 토큰 파싱 및 유효 시간 계산        |
-| `JwtAuthenticationFilter` | HTTP 요청에서 JWT 검증, 인증 처리     |
-| `JwtDecoderConfig`        | Spring Security용 JWT 디코더 설정 |
-| `SecurityConfig`          | 필터 체인 구성 및 시큐리티 설정          |
+| 영역         | 클래스                              | 설명                                 |
+|------------|-------------------------------------|------------------------------------|
+| 컨트롤러      | `AuthController`                   | 인증 관련 API 처리                       |
+| 서비스        | `AuthService`, `AuthServiceImpl`   | 인증 서비스 인터페이스 및 구현               |
+| 유저 주입     | `AuthUser`, `AuthenticationArgumentResolver` | 로그인 유저 정보를 컨트롤러에 주입함         |
+| 예외 처리     | `AuthenticationException`          | 인증 실패 시 발생 예외                     |
+| JWT 유틸     | `JwtUtil`                           | JWT 토큰 발급 및 유효성 검증                |
+| 인증 필터     | `JwtAuthenticationFilter`          | 요청에서 JWT 검증 및 인증 처리               |
+| 시큐리티 설정 | `JwtDecoderConfig`, `SecurityConfig` | Spring Security 필터 체인 및 설정 구성       |
 
 </details>
 
@@ -47,12 +44,12 @@
 
 ![유저](https://github.com/user-attachments/assets/643807ec-3136-4fec-96ef-e376a8ba7093)
 
-| 클래스                                  | 설명                   |
-| ------------------------------------ | -------------------- |
-| `User`                               | 시스템의 핵심 사용자 도메인      |
-| `UserRepository`                     | JPA 기반 저장소 인터페이스     |
-| `UserService`, `UserServiceImpl`     | 유저 조회, 업데이트 등 서비스 계층 |
-| `UserRole`, `Gender`, `CategoryType` | 사용자 속성에 사용되는 Enum    |
+| 영역     | 클래스                                      | 설명                    |
+|--------|---------------------------------------------|-----------------------|
+| 도메인    | `User`                                     | 시스템의 핵심 사용자 도메인       |
+| 저장소    | `UserRepository`                           | JPA 기반 저장소 인터페이스       |
+| 서비스    | `UserService`, `UserServiceImpl`           | 유저 조회 및 업데이트 로직 처리     |
+| 속성 Enum | `UserRole`, `Gender`, `CategoryType`       | 사용자 속성에 사용되는 Enum 값들  |
 
 </details>
 
@@ -60,14 +57,14 @@
 
 ![게시판](https://github.com/user-attachments/assets/a0b76162-e028-4cd4-84d6-abbfe4740ebb)
 
-| 분류    | 클래스                                                            | 설명              |
-| ----- | -------------------------------------------------------------- | --------------- |
-| 엔티티   | `Board`                                                        | 게시판 도메인         |
-| 서비스   | `BoardService`, `BoardServiceImpl`                             | 게시글 처리 로직       |
-| 저장소   | `BoardRepository`, `BoardRepositoryCustom`, `Impl`             | 게시글 조회, 수정      |
-| Redis | `BoardViewCountRedisService`, `BoardReactionCountRedisService` | 뷰/좋아요 수 관리      |
-| 추천    | `RecommendBoardRedisService`                                   | 추천 게시글 관리       |
-| Enum  | `BoardType`, `CategoryType`                                    | 게시판 유형, 카테고리 구분 |
+| 영역     | 클래스                                                          | 설명                |
+|--------|---------------------------------------------------------------|-------------------|
+| 도메인   | `Board`                                                       | 게시판 도메인           |
+| 서비스   | `BoardService`, `BoardServiceImpl`                           | 게시글 등록 및 조회/수정 처리   |
+| 저장소   | `BoardRepository`, `BoardRepositoryCustom`, `Impl`           | 게시글 커스텀 조회 등        |
+| Redis | `BoardViewCountRedisService`, `BoardReactionCountRedisService` | 조회수, 반응수 Redis 처리   |
+| 추천     | `RecommendBoardRedisService`                                 | 추천 게시글 캐싱 처리       |
+| Enum  | `BoardType`, `CategoryType`                                    | 게시판 유형, 카테고리 구분     |
 
 </details>
 
@@ -75,14 +72,13 @@
 
 ![댓글](https://github.com/user-attachments/assets/c16151c3-9750-402f-93f4-22b91652a514)
 
-
-| 영역    | 클래스                                                      | 설명             |
-| ----- | -------------------------------------------------------- | -------------- |
-| 댓글    | `Reply`, `ReplyChild`                                    | 댓글, 대댓글        |
-| 유틸    | `MentionInfo`                                            | 멘션된 유저 정보      |
-| 좋아요   | `Reaction`, `ReactionType`                               | 좋아요/싫어요        |
-| 서비스   | `ReplyService*`, `ReactionService*`                      | 댓글 처리 서비스      |
-| Redis | `ReplyReactionRedisService`, `ReactionCountRedisService` | 좋아요 수 Redis 처리 |
+| 영역     | 클래스                                                        | 설명                      |
+|--------|-------------------------------------------------------------|-------------------------|
+| 도메인   | `Reply`, `ReplyChild`                                      | 댓글 및 대댓글 구조             |
+| 유틸     | `MentionInfo`                                              | 멘션된 유저 정보 파싱 및 표시       |
+| 반응     | `Reaction`, `ReactionType`                                 | 댓글에 대한 좋아요/싫어요 처리      |
+| 서비스   | `ReplyService*`, `ReactionService*`                        | 댓글 작성, 수정, 반응 처리 서비스     |
+| Redis | `ReplyReactionRedisService`, `ReactionCountRedisService`   | 댓글 반응 수 Redis 캐싱         |
 
 </details>
 
@@ -90,12 +86,12 @@
 
 ![클럽](https://github.com/user-attachments/assets/aa8b32b2-6353-45a1-a4e6-17c65df42407)
 
-| 구분     | 클래스                                                          | 설명                 |
-| ------ | ------------------------------------------------------------ | ------------------ |
-| 핵심 도메인 | `Club`, `ClubMember`                                         | 클럽과 멤버             |
-| Enum   | `ClubType`, `JoinType`, `ClubMemberRole`, `ClubMemberStatus` | 클럽 속성 분류           |
-| 서비스    | `ClubService`, `ClubMemberService` (+Impl)                   | 클럽 생성, 초대, 멤버관리 등  |
-| 유틸     | `ClubJoinValidator`, `ClubValidator`, `ClubRedisService`     | 유효성 검증, 초대코드 Redis |
+| 영역     | 클래스                                                            | 설명                          |
+|--------|------------------------------------------------------------------|-----------------------------|
+| 도메인   | `Club`, `ClubMember`                                             | 클럽 정보와 소속 멤버 구조 관리        |
+| Enum  | `ClubType`, `JoinType`, `ClubMemberRole`, `ClubMemberStatus`     | 클럽 속성 및 멤버 역할/상태 구분     |
+| 서비스   | `ClubService`, `ClubMemberService` (+Impl)                     | 클럽 생성, 초대, 멤버 관리           |
+| 유틸     | `ClubJoinValidator`, `ClubValidator`, `ClubRedisService`       | 유효성 검증 및 초대코드 Redis 처리    |
 
 </details>
 
@@ -103,15 +99,15 @@
 
 ![클럽 신청 및 양식](https://github.com/user-attachments/assets/0ae8818f-7e65-4ab1-8c0e-f27a49230eb5)
 
-| 분류   | 클래스                                                    | 설명                    |
-| ---- | ------------------------------------------------------ | --------------------- |
-| 도메인  | `JoinRequest`, `JoinRequestAnswer`                     | 가입 요청 및 제출 답변         |
-| 양식   | `ProblemForm`, `SubmissionForm`                        | 문제 출제/답안 템플릿 관리       |
-| Enum | `JoinType`, `JoinStatus`, `FormFieldType`              | 가입 유형/상태/답변 필드 구분     |
-| 서비스  | `JoinService`, `JoinServiceImpl`                       | 가입 신청 처리 비즈니스 로직      |
-| 저장소  | `JoinRequestRepository`, `JoinRequestAnswerRepository` | JPA 기반 저장소            |
-| 쿼리   | `JoinRequestRepositoryQuery`                           | QueryDSL 기반 커스텀 조회    |
-| 유틸   | `JoinRedisService`, `ClubJoinValidator`                | Redis 분산 락 처리 / 가입 검증 |
+| 영역     | 클래스                                                    | 설명                        |
+|--------|-----------------------------------------------------------|---------------------------|
+| 도메인   | `JoinRequest`, `JoinRequestAnswer`                       | 클럽 가입 요청 및 양식 응답 저장           |
+| 양식     | `ProblemForm`, `SubmissionForm`                          | 문제 출제 및 제출 템플릿 관리             |
+| Enum  | `JoinType`, `JoinStatus`, `FormFieldType`                | 가입 유형, 상태, 양식 필드 타입 구분      |
+| 서비스   | `JoinService`, `JoinServiceImpl`                         | 가입 요청 처리 비즈니스 로직            |
+| 저장소   | `JoinRequestRepository`, `JoinRequestAnswerRepository`   | 가입 요청 및 답변 저장소               |
+| 쿼리     | `JoinRequestRepositoryQuery`                             | QueryDSL 기반 고급 조회              |
+| 유틸     | `JoinRedisService`, `ClubJoinValidator`                  | Redis 락 처리, 중복 가입 방지 유효성 검증 |
 
 </details>
 
@@ -119,12 +115,11 @@
 
 ![TIL](https://github.com/user-attachments/assets/3ee60a50-768d-4f9b-8dfc-4b92f1ef17d5)
 
-| 영역  | 클래스                                                    | 설명               |
-| --- | ------------------------------------------------------ | ---------------- |
-| TIL | `Til`, `TilRepository`, `TilService`                   | 사용자 작성 TIL 관리    |
-| 리뷰  | `TilReview`, `TilReviewRepository`, `TilReviewService` | AI 리뷰 결과 저장 및 조회 |
-| 관계  | `TilReview → Til`                                      | 각 리뷰는 특정 TIL에 속함 |
-
+| 영역   | 클래스                                                    | 설명                         |
+|------|-----------------------------------------------------------|----------------------------|
+| TIL  | `Til`, `TilRepository`, `TilService`                      | 사용자가 작성한 TIL 관리             |
+| 리뷰    | `TilReview`, `TilReviewRepository`, `TilReviewService`   | AI 기반 리뷰 결과 저장 및 조회       |
+| 관계   | `TilReview → Til`                                        | 각 리뷰는 특정 TIL에 종속됨           |
 
 </details>
 
@@ -132,12 +127,13 @@
 
 ![Notice](https://github.com/user-attachments/assets/41c0c8ba-2c2e-418a-bf5d-b11704bc3632)
 
-| 클래스                      | 설명                |
-| ------------------------ | ----------------- |
-| `Notice`                 | 공지사항 엔티티          |
-| `NoticeRepository`       | 공지사항 조회/삭제        |
-| `NoticeService` / `Impl` | 생성/수정/삭제/조회 서비스   |
-| `Club`, `User`           | 공지는 클럽 소속, 작성자 존재 |
+| 영역     | 클래스                                  | 설명                     |
+|--------|-----------------------------------------|------------------------|
+| 도메인   | `Notice`                                | 클럽 내 공지사항 도메인 구조         |
+| 저장소   | `NoticeRepository`                      | 공지사항 저장, 조회 및 삭제 처리      |
+| 서비스   | `NoticeService`, `NoticeServiceImpl`     | 공지사항 생성/수정/삭제/조회 처리     |
+| 관계     | `Club`, `User`                          | 공지는 특정 클럽 및 작성자와 연결됨     |
+
 
 </details>
 
@@ -145,13 +141,14 @@
 
 ![포인트 및 내공](https://github.com/user-attachments/assets/a6347fb0-9d96-4e50-863c-986bf8c8b17f)
 
-| 도메인    | 클래스                                                        | 설명                 |
-| ------ | ---------------------------------------------------------- | ------------------ |
-| Clover | `Clover`, `CloverLog`, `CloverServiceImpl`                 | 클로버 적립/소비, 히스토리 로그 |
-| Gem    | `GemLog`, `GemServiceImpl`, `GemRedisService`              | 젬 충전/소비/이벤트 지급     |
-| Enum   | `GemActionType`, `CloverActionType`, `GemUserActivityType` | 포인트 유형             |
-| 이벤트    | `GemEvent`, `CloverEvent`                                  | 사용자 활동 기반 이벤트 트리거  |
-| 핸들러    | `GemMethodHandler` + 구현체들                                  | 행동 타입별 젬 처리 로직 분리  |
+| 영역     | 클래스                                                  | 설명                         |
+|--------|---------------------------------------------------------|----------------------------|
+| Clover | `Clover`, `CloverLog`, `CloverServiceImpl`             | 활동 내공 적립/소비 및 로그 관리       |
+| Gem    | `GemLog`, `GemServiceImpl`, `GemRedisService`          | 포인트 충전/소비/이벤트 적립 처리       |
+| Enum   | `GemActionType`, `CloverActionType`, `GemUserActivityType` | 활동 및 이벤트 유형 구분             |
+| 이벤트   | `GemEvent`, `CloverEvent`                              | 사용자 활동 트리거에 의한 포인트 처리    |
+| 핸들러   | `GemMethodHandler` 및 구현체들                           | 액션 타입별 젬 처리 로직 분리         |
+
 
 </details>
 
@@ -160,12 +157,13 @@
 ![전역 유틸 구성](https://github.com/user-attachments/assets/500d32ea-4166-4566-89cc-bcfa7ec2b40e)
 
 
-| 영역        | 클래스                                                                                 | 설명                    |
-| --------- | ----------------------------------------------------------------------------------- | --------------------- |
-| 인증/보안  | `JwtUtil`, `JwtAuthenticationFilter`, `OAuth2LoginSuccessHandler`, `SecurityConfig` | 인증 필터 및 시큐리티 체인       |
-| 인증 해석기 | `AuthenticationArgumentResolver`                                                    | Controller에서 유저 자동 주입 |
-| 예외 처리  | `GlobalExceptionHandler`, `BusinessException`, `ResponseCode`, `ErrorResponse`      | 전역 예외 처리 구조           |
-| 공통 응답  | `ApiResponse`, `PageResponse`                                                       | 일관된 API 응답 포맷 제공      |
+| 영역       | 클래스                                                                                 | 설명                            |
+|----------|----------------------------------------------------------------------------------------|-------------------------------|
+| 인증/보안   | `JwtUtil`, `JwtAuthenticationFilter`, `OAuth2LoginSuccessHandler`, `SecurityConfig` | 인증 토큰 처리 및 Spring Security 설정 |
+| 인증 해석기 | `AuthenticationArgumentResolver`                                                    | 컨트롤러에서 로그인 유저 자동 주입         |
+| 예외 처리   | `GlobalExceptionHandler`, `BusinessException`, `ResponseCode`, `ErrorResponse`      | 전역 예외 코드 및 응답 구조 처리         |
+| 공통 응답   | `ApiResponse`, `PageResponse`                                                       | 일관된 API 응답 포맷 제공              |
+
 </details>
 
 ## 3) API 명세서
