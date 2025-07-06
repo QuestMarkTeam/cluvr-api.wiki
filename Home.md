@@ -98,6 +98,7 @@
 - [Join Request](클럽-가입(Join-Request)-도메인-개요-및-주요-기능-정리)
 - [Application Form 도메인](문제-양식-및-가입-양식(ApplicationForm)-도메인-개요-및-주요-기능-정리)
 - [Notice 도메인](클럽-공지사항(Notice)-도메인-개요-및-주요-기능-정리)
+- [TIL 도메인](클럽-TIL(Today‐I‐Learn)-도메인-개요-및-주요-기능-정리)
 
 # 4. 비즈니스 규칙 (Business Rule)
 
