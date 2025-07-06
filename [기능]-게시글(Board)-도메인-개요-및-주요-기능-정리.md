@@ -1,3 +1,118 @@
+# 1. 개요
+Board는 사용자가 질문(Question) 또는 자유(CHITCHAT) 형태로 작성한 게시글을 관리하는 도메인입니다.
+게시글은 카테고리, 삭제 여부, 채택 여부 등의 조건을 기반으로 조회 및 관리를 수행하며, 조회 수는 Redis를 활용하여 성능과 확장성을 고려해 관리됩니다.
+QueryDSL을 사용해 유지보수성과 가독성을 높였으며, 인덱스를 통해 조회 성능을 최적화하였습니다.
+
+---
+# 2. 주요 도메인 및 역할
+2.1 Board 엔티티
+
+```
+<html><head></head><body>
+컬럼 | 설명
+-- | --
+id | 게시글 고유 ID (auto increment)
+user | 게시글 작성자 (User 엔티티와 다대일 관계)
+boardType | 게시판 유형 (질문 or 자유)
+category | 게시글 분류 (예: DEVELOPMENT)
+title | 게시글 제목
+content | 게시글 내용
+isSelected | 질문 게시판에서 답변 채택 여부
+clover | 게시글 작성 시 사용자가 지불한 클로버 수
+isDeleted | 삭제 여부 (Soft delete용)
+viewCount | 조회 수 (초기값 0)
+
+</body></html>
+```
+
+📌 인덱스 정보:
+
+(id, is_deleted) — 단건 조회 최적화
+
+(category, is_deleted) — 카테고리 기반 목록 조회 최적화
+
+---
+# 3. 게시글 생성
+3.1 요청
+Method: POST
+
+URL: /api/boards
+
+인증: Bearer Token (JWT)
+
+## Request Body
+```
+{
+  "title": "백설공주 이야기",
+  "content": "Grimm Brothers 255",
+  "boardType": "QUESTION",
+  "category": "DEVELOPMENT",
+  "clover": 10
+}
+```
+
+## Response Body
+```
+{
+  "data": 4,
+  "result": {
+    "status": 201,
+    "message": "요청 처리 성공",
+    "timestamp": "2025-06-15T22:38:25"
+  }
+}
+```
+
+# 4. 게시글 목록 조회 (카테고리 기반)
+4.1 요청
+Method: GET
+
+URL: /api/boards
+
+Query Parameter: category=DEVELOPMENT
+
+인증: Bearer Token (JWT)
+
+Response Body
+```
+{
+  "data": {
+    "content": [
+      {
+        "id": 4,
+        "title": "백설공주 이야기",
+        "content": "Grimm Brothers 255",
+        "viewCount": 0,
+        "userName": "홍길동",
+        "createdAt": "2025-06-15T22:38:25.492548",
+        "updatedAt": "2025-06-15T22:38:25.492548"
+      }
+      ...
+    ],
+    "totalElements": 3,
+    "page": 1,
+    "size": 5,
+    "totalPages": 1
+  },
+  "result": {
+    "status": 200,
+    "message": "요청 처리 성공",
+    "timestamp": "2025-06-15T22:39:22"
+  }
+}
+```
+
+
+![Uploading Untitled diagram _ Mermaid Chart-2025-07-06-142245.png…]()
+
+
+
+
+
+
+
+
+
 # 📌 게시글 entity
 ## Indexing
 	index name = "idx_id", columnList = "id, is_deleted",
