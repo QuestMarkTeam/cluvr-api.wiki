@@ -63,17 +63,10 @@ B -- 아니오 --&gt; H[처리 중단]
 </li>
 </ul>
 <hr data-start="2611" data-end="2614">
-<h3 data-start="2616" data-end="2628">8. 기타 사항</h3>
+
 <ul data-start="2630" data-end="2734">
 <li data-start="2630" data-end="2664">
-<p data-start="2632" data-end="2664">포인트 적립 기준은 운영 정책에 따라 유동적으로 변경 가능</p>
-</li>
-<li data-start="2665" data-end="2701">
-<p data-start="2667" data-end="2701">추후 등급(Tier) 시스템과 연계하여 사용자 보상 확대 가능</p>
-</li>
-<li data-start="2702" data-end="2734">
-<p data-start="2704" data-end="2734">관리자 API를 통해 포인트 부여/차감 이력 조회 가능</p>
-</li>
+
 </ul>
 <!--EndFragment-->
 </body>
