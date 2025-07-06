@@ -6,6 +6,8 @@ QueryDSL을 사용해 유지보수성과 가독성을 높였으며, 인덱스를
 ---
 # 2. 주요 도메인 및 역할
 2.1 Board 엔티티
+![Untitled diagram _ Mermaid Chart-2025-07-06-142732](https://github.com/user-attachments/assets/4ace6655-8a1b-4b2d-aca2-bea6eb6fdefd)
+
 
 ```
 <html><head></head><body>
