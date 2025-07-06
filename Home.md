@@ -176,7 +176,7 @@
 
 ERD 링크: [(cluvr.dbdiagram.io)](https://dbdiagram.io/d/cluvr-686734f9f413ba350838f022)
 
-![ERE Diagram](https://github.com/user-attachments/assets/bca4eb45-c047-4ac1-b79c-90a0d12c0206)
+![Cluvr ERE Diagram](https://github.com/user-attachments/assets/34892636-e874-45b3-8efd-818d6b16ebb8)
 
 </details>
 
