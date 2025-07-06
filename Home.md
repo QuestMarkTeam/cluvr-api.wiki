@@ -230,7 +230,9 @@
 
 ## 6) 협업 가이드
 
-- [협업 가이드](Convention)
+### (1) 코드 컨벤션
+
+- [Cluvr Code Convention Guide](Cluvr-코드-컨벤션-가이드)
 
 # 3. 도메인 개요 및 주요 기능 정리
 
