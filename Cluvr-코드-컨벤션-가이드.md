@@ -2,19 +2,13 @@
 
 | 항목               | 내용                                                                                                      |
 | ---------------- | ------------------------------------------------------------------------------------------------------- |
-| ✅ 공통 응답 객체       | - 단일 응답 DTO, 페이징 응답 DTO 등 공통 사용<br>- 예: `CommonResponse<T>`, `PagingResponse<T>`                        |
-| ✅ 공통 시간 정보       | - `createdAt`, `updatedAt` 등은 `BaseTimeEntity` 상속으로 관리                                                  |
-| ✅ 공통 예외 처리       | - `GlobalExceptionHandler`, `ErrorCode` Enum, `CustomException` 패턴 적용                                   |
-| ✅ 공통 Redis 설정    | - `RedisTemplate` → 각 도메인 서비스 내부에서 `RedisService` 통해 호출<br>- 예: `RedisBoardService`, `RedisClubService` |
-| ✅ 공통 QueryDSL 설정 | - `QueryDslConfig` 설정으로 기본 설정 적용<br>- 모든 Repository는 `CustomRepository + Impl` 형태 구성                    |
-| ✅ BaseRepository | - 기본 CRUD 외 공통 유틸 메서드 정의                                                                                |
-| ✅ Gradle 설정      | - `.env` 환경파일 기반 구성 사용                                                                                  |
-
-```yaml
-spring:
-  config:
-    import: optional:file:.env[.properties]
-```
+| 공통 응답 객체       | - 단일 응답 DTO, 페이징 응답 DTO 등 공통 사용<br>- 예: `CommonResponse<T>`, `PagingResponse<T>`                        |
+| 공통 시간 정보       | - `createdAt`, `updatedAt` 등은 `BaseTimeEntity` 상속으로 관리                                                  |
+| 공통 예외 처리       | - `GlobalExceptionHandler`, `ErrorCode` Enum, `CustomException` 패턴 적용                                   |
+| 공통 Redis 설정    | - `RedisTemplate` → 각 도메인 서비스 내부에서 `RedisService` 통해 호출<br>- 예: `RedisBoardService`, `RedisClubService` |
+| 공통 QueryDSL 설정 | - `QueryDslConfig` 설정으로 기본 설정 적용<br>- 모든 Repository는 `CustomRepository + Impl` 형태 구성                    |
+| BaseRepository | - 기본 CRUD 외 공통 유틸 메서드 정의                                                                                |
+| Gradle 설정      | - `.env` 환경파일 기반 구성 사용                                                                                  |
 
 ---
 
