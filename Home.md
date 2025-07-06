@@ -230,9 +230,13 @@
 
 ## 6) 협업 가이드
 
-### (1) 코드 컨벤션
+### (1) Code Convention
 
 - [Cluvr Code Convention Guide](Cluvr-코드-컨벤션-가이드)
+
+### (2) Git Convention
+
+- [Cluvr Git Convention, PR Strategy Guide](Cluvr-Git-컨벤션-및-PR-전략-가이드)
 
 # 3. 도메인 개요 및 주요 기능 정리
 
