@@ -100,7 +100,7 @@ ex) 게시글 작성, 댓글 작성, 로그인 등</p>
 <p data-start="1246" data-end="1288"><code data-start="1246" data-end="1262">@Transactional</code> 기반으로 DB와 Redis 상태의 일관성 유지</p>
 </li>
 <li data-start="1289" data-end="1322">
-<p data-start="1291" data-end="1322">실패 시 롤백 처리, S3 등 외부 자원도 실패 시 정리</p>
+<p data-start="1291" data-end="1322">실패 시 롤백 처리, 외부 자원도 실패 시 정리</p>
 </li>
 </ul>
 <!--EndFragment-->
