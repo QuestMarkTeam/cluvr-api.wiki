@@ -172,9 +172,7 @@
 
 ## 4) 도메인 모델 및 ERD
 
-－ ERD 링크: [(cluvr.dbdiagram.io)](https://dbdiagram.io/d/cluvr-686734f9f413ba350838f022)
-
-<details> <summary> ERD Diagram </summary>
+<details> <summary> ERD Diagram － ERD 링크: [(cluvr.dbdiagram.io)](https://dbdiagram.io/d/cluvr-686734f9f413ba350838f022) </summary>
 
 ![ERE Diagram](https://github.com/user-attachments/assets/bca4eb45-c047-4ac1-b79c-90a0d12c0206)
 
