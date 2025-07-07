@@ -20,7 +20,7 @@
 
 ## 1) 서비스 플로우 (유저 플로우)
 
-<details> <summary> 서비스 플로우 다이어그램</summary>
+<details> <summary> <b>서비스 플로우 다이어그램</b></summary>
 
 ![시스템 플로우](https://github.com/user-attachments/assets/049c24c1-16a0-40b3-9b23-e756ed906bee)
 
@@ -28,7 +28,7 @@
 
 ## 2) 클래스 다이어그램
 
-<details> <summary> Auth </summary>
+<details> <summary> <b>Auth</b> </summary>
 
 ![Auth _ Mermaid Chart-2025-07-06-095959](https://github.com/user-attachments/assets/dee83679-1dd0-4625-9967-1ca9a9ee343f)
 
@@ -44,7 +44,7 @@
 
 </details>
 
-<details> <summary> User </summary>
+<details> <summary> <b>User</b> </summary>
 
 ![유저](https://github.com/user-attachments/assets/643807ec-3136-4fec-96ef-e376a8ba7093)
 
@@ -57,7 +57,7 @@
 
 </details>
 
-<details> <summary> Community </summary>
+<details> <summary> <b>Community</b> </summary>
 
 ![게시판](https://github.com/user-attachments/assets/a0b76162-e028-4cd4-84d6-abbfe4740ebb)
 
@@ -72,7 +72,7 @@
 
 </details>
 
-<details> <summary> Community Reply </summary>
+<details> <summary> <b>Community Reply</b> </summary>
 
 ![댓글](https://github.com/user-attachments/assets/c16151c3-9750-402f-93f4-22b91652a514)
 
@@ -86,7 +86,7 @@
 
 </details>
 
-<details> <summary> Club </summary>
+<details> <summary> <b>Club </b></summary>
 
 ![클럽](https://github.com/user-attachments/assets/aa8b32b2-6353-45a1-a4e6-17c65df42407)
 
@@ -99,7 +99,7 @@
 
 </details>
 
-<details> <summary> Club Request & Application Form </summary>
+<details> <summary> <b>Club Request & Application Form</b> </summary>
 
 ![클럽 신청 및 양식](https://github.com/user-attachments/assets/0ae8818f-7e65-4ab1-8c0e-f27a49230eb5)
 
@@ -115,7 +115,7 @@
 
 </details>
 
-<details> <summary> TIL </summary>
+<details> <summary> <b>TIL</b> </summary>
 
 ![TIL](https://github.com/user-attachments/assets/3ee60a50-768d-4f9b-8dfc-4b92f1ef17d5)
 
@@ -156,7 +156,7 @@
 
 </details>
 
-<details> <summary> Global Utils </summary>
+<details> <summary> <b>Global Utils</b> </summary>
 
 ![전역 유틸 구성](https://github.com/user-attachments/assets/500d32ea-4166-4566-89cc-bcfa7ec2b40e)
 
