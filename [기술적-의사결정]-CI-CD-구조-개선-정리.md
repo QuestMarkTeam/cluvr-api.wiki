@@ -9,7 +9,6 @@
 | Docker | EC2 내에서 직접 이미지를 빌드하고 컨테이너를 실행 |
 | 배포 방식 | Jenkins → SSH 접속 → Chat EC2에서 `docker-compose up --build` 실행 |
 | 보안 | Jenkins EC2의 SSH 개인 키를 Chat EC2에 등록하여 접속 |
-|  |  |
 
 ## 구조상의 특징
 
