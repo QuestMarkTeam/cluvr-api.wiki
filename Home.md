@@ -245,7 +245,7 @@
 - [User 도메인](유저(User)-도메인-개요-및-주요-기능-정리)
 - [Auth 도메인-인증인가](인증-인가(Auth)-도메인-개요-및-주요-기능-정리)
 - [Board 도메인](Business-Rule-‐-게시글(board)편)
-- [Reply 도메인](Business-Rule-‐-댓글(reply & replyChildren)편)
+- [Reply 도메인](Business-Rule-‐-댓글(reply-&-replyChildren)편)
 - [Club 도메인](클럽(Club)-도메인-개요-및-주요-기능-정리)
 - [Join Request](클럽-가입(Join-Request)-도메인-개요-및-주요-기능-정리)
 - [Application Form 도메인](문제-양식-및-가입-양식(ApplicationForm)-도메인-개요-및-주요-기능-정리)
