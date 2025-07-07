@@ -1,4 +1,4 @@
-# 문제 정의
+## 문제 정의
 
 - 서비스 내 클럽 즉시 가입 기능에서 **동시 요청이 들어오면 중복 가입 요청이 생성되는 문제**가 발생했습니다.
 
@@ -57,7 +57,7 @@ public void createDirectJoin(Long userId, Long clubId) {
 
 - joinClub() 메서드는 @Transactional로 트랜잭션 처리 시도를 합니다.
 
-## 실제 중복 요청이 된 실패 테스트
+### 실제 중복 요청이 된 실패 테스트
 
 <details>
 <summary>Jmeter 테스트 결과 확인</summary>
@@ -81,7 +81,7 @@ public void createDirectJoin(Long userId, Long clubId) {
 
 ---
 
-# 원인 분석
+## 원인 분석
 
 1. 트랜잭션 메서드(joinClub)가 `@Transactional`이지만 **Handler 내부에서 직접 호출했습니다.**
     - 스프링의 프록시 기반 `@Transactional` AOP가 작동하지 않았습니다. (self-invocation)
@@ -93,14 +93,14 @@ public void createDirectJoin(Long userId, Long clubId) {
 
 ---
 
-# 결론
+## 결론
 
 > Handler 호출 방식은 락 + 트랜잭션을 제대로 보장할 수 없다는 것을 확인할 수 있습니다.
 
 - Handler 내부에서 직접 `tryLock → joinClub()` 형태로 호출하는 구조는 **Spring 트랜잭션 처리와 충돌**했다고 판단했습니다.
 - **Redisson 락만으로는 부족하고, 트랜잭션과의 스코프 정합성이 보장돼야 진짜로 동시성 제어가 가능**합니다.
 
-# 2차 해결 방안
+## 2차 해결 방안
 
 → **AOP 기반 분리로 전환하기로 했습니다.**
 
