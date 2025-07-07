@@ -252,6 +252,7 @@
 - [Application Form 도메인](문제-양식-및-가입-양식(ApplicationForm)-도메인-개요-및-주요-기능-정리)
 - [Notice 도메인](클럽-공지사항(Notice)-도메인-개요-및-주요-기능-정리)
 - [TIL 도메인](클럽-TIL(Today‐I‐Learn)-도메인-개요-및-주요-기능-정리)
+- [Clover 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-CLOVER--%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
 
 # 4. 비즈니스 규칙 (Business Rule)
 
