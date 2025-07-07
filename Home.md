@@ -270,14 +270,22 @@
 
 
 ## 기술적 의사결정
-- [OpenAI API 연동 기술적 의사결정](OpenAI-API-연동-기술적-의사결정(ChatGPT연동))
-- [클럽 초대코드 기술적 선택](클럽-비공개-가입을-위한-초대코드-시스템)
-- [Cognito 기반 OAuth2 도입](Cognito-기반-OAuth2-도입)
-- [클럽 가입 로직 재설계](클럽-가입-로직-재설계-책임-주체-명확화와-도메인-분리)
+- [CI/CD 구조 개선 정리](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EC%88%A0%EC%A0%81-%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95%5D-CI-CD-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0-%EC%A0%95%EB%A6%AC)
+- [Cognito 기반 OAuth2 도입](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EC%88%A0%EC%A0%81-%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95%5D-Cognito-%EA%B8%B0%EB%B0%98-OAuth2-%EB%8F%84%EC%9E%85)
+- [OpenAI API 연동 기술적 의사결정(ChatGPT연동)](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EC%88%A0%EC%A0%81-%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95%5D-OpenAI-API-%EC%97%B0%EB%8F%99-%EA%B8%B0%EC%88%A0%EC%A0%81-%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95(ChatGPT%EC%97%B0%EB%8F%99))
+- [시스템 아키텍처 전환 및 구조 개편](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EC%88%A0%EC%A0%81-%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95%5D-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EC%A0%84%ED%99%98-%EB%B0%8F-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%ED%8E%B8)
+- [인증 아키텍처 (API Gateway & Cognito)](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EC%88%A0%EC%A0%81-%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95%5D-%EC%9D%B8%EC%A6%9D-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-(API-Gateway-&-Cognito))
+- [클럽 가입 로직 재설계 책임 주체 명확화와 도메인 분리](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EC%88%A0%EC%A0%81-%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95%5D-%ED%81%B4%EB%9F%BD-%EA%B0%80%EC%9E%85-%EB%A1%9C%EC%A7%81-%EC%9E%AC%EC%84%A4%EA%B3%84-%EC%B1%85%EC%9E%84-%EC%A3%BC%EC%B2%B4-%EB%AA%85%ED%99%95%ED%99%94%EC%99%80-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%B6%84%EB%A6%AC)
+- [클럽 비공개 가입을 위한 초대코드 시스템](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EC%88%A0%EC%A0%81-%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95%5D-%ED%81%B4%EB%9F%BD-%EB%B9%84%EA%B3%B5%EA%B0%9C-%EA%B0%80%EC%9E%85%EC%9D%84-%EC%9C%84%ED%95%9C-%EC%B4%88%EB%8C%80%EC%BD%94%EB%93%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C)
 
 ## 성능개선 사례
-- [OpenAI 배치 성능 개선](OpenAI-API-기반-TIL-자동-피드백-시스템–배치-성능-개선)
+- [OpenAI 배치 성능 개선](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EC%84%B1%EB%8A%A5%EA%B0%9C%EC%84%A0%5D-OpenAI-API-%EA%B8%B0%EB%B0%98-TIL-%EC%9E%90%EB%8F%99-%ED%94%BC%EB%93%9C%EB%B0%B1-%EB%B0%B0%EC%B9%98-%EC%8B%9C%EC%8A%A4%ED%85%9C)
 
 # 6. 트러블 슈팅 
 
-- [동시성제어 트러블슈팅](Redisson-Lock을-이용한-클럽-즉시-가입-동시성-문제-해결)
+- [API Gateway와 Cognito 연동 문제 해결](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85%5D-API-Gateway%EC%99%80-Cognito-%EC%97%B0%EB%8F%99-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
+- [Redisson Lock을 이용한 클럽 즉시 가입 동시성 문제 해결](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85%5D-Redisson-Lock%EC%9D%84-%EC%9D%B4%EC%9A%A9%ED%95%9C-%ED%81%B4%EB%9F%BD-%EC%A6%89%EC%8B%9C-%EA%B0%80%EC%9E%85-%EB%8F%99%EC%8B%9C%EC%84%B1-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)
+
+# 7. 컨벤션
+-[Cluvr Git 컨벤션 및 PR 전략 가이드](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EC%BB%A8%EB%B2%A4%EC%85%98%5D-Cluvr-Git-%EC%BB%A8%EB%B2%A4%EC%85%98-%EB%B0%8F-PR-%EC%A0%84%EB%9E%B5-%EA%B0%80%EC%9D%B4%EB%93%9C) 
+-[Cluvr 코드 컨벤션 가이드](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EC%BB%A8%EB%B2%A4%EC%85%98%5D-Cluvr-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98-%EA%B0%80%EC%9D%B4%EB%93%9C)
