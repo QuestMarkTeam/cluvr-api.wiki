@@ -9,7 +9,7 @@
 
 # 첫 번째 시도: Handler 내부에서 직접 락 처리
 
-## 🔗 구현 방식 
+## 구현 방식 
 
 ```java
 // Lock 로직
@@ -57,7 +57,7 @@ public void createDirectJoin(Long userId, Long clubId) {
 
 - joinClub() 메서드는 @Transactional로 트랜잭션 처리 시도를 합니다.
 
-## ** 실제 중복 요청이 된 실패 테스트**
+## 실제 중복 요청이 된 실패 테스트
 
 <details>
 <summary>Jmeter 테스트 결과 확인</summary>
