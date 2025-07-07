@@ -1,4 +1,4 @@
-## ❓ 문제 정의
+# 문제 정의
 
 - 서비스 내 클럽 즉시 가입 기능에서 **동시 요청이 들어오면 중복 가입 요청이 생성되는 문제**가 발생했습니다.
 
@@ -7,9 +7,9 @@
 ---
 
 
-## 🔄 첫 번째 시도: Handler 내부에서 직접 락 처리
+# 첫 번째 시도: Handler 내부에서 직접 락 처리
 
-### 🔗 구현 방식 
+## 🔗 구현 방식 
 
 ```java
 // Lock 로직
@@ -57,7 +57,7 @@ public void createDirectJoin(Long userId, Long clubId) {
 
 - joinClub() 메서드는 @Transactional로 트랜잭션 처리 시도를 합니다.
 
-### **📊 실제 중복 요청이 된 실패 테스트**
+## ** 실제 중복 요청이 된 실패 테스트**
 
 <details>
 <summary>Jmeter 테스트 결과 확인</summary>
@@ -81,7 +81,7 @@ public void createDirectJoin(Long userId, Long clubId) {
 
 ---
 
-## 🔍 원인 분석
+# 원인 분석
 
 1. 트랜잭션 메서드(joinClub)가 `@Transactional`이지만 **Handler 내부에서 직접 호출했습니다.**
     - 스프링의 프록시 기반 `@Transactional` AOP가 작동하지 않았습니다. (self-invocation)
@@ -93,14 +93,14 @@ public void createDirectJoin(Long userId, Long clubId) {
 
 ---
 
-## 📚 결론
+# 결론
 
 > Handler 호출 방식은 락 + 트랜잭션을 제대로 보장할 수 없다는 것을 확인할 수 있습니다.
 
 - Handler 내부에서 직접 `tryLock → joinClub()` 형태로 호출하는 구조는 **Spring 트랜잭션 처리와 충돌**했다고 판단했습니다.
 - **Redisson 락만으로는 부족하고, 트랜잭션과의 스코프 정합성이 보장돼야 진짜로 동시성 제어가 가능**합니다.
 
-### ✅ 2차 해결 방안
+# 2차 해결 방안
 
 → **AOP 기반 분리로 전환하기로 했습니다.**
 
@@ -110,9 +110,9 @@ public void createDirectJoin(Long userId, Long clubId) {
 
 ---
 
-## 🔄 두 번째 시도: AOP 기반 Redisson Lock 적용
+# 두 번째 시도: AOP 기반 Redisson Lock 적용
 
-### ❓ 문제정의 (Why)
+## 문제정의 (Why)
 
 - 이전 시도(Handler 내부 락 처리)는 다음과 같은 이유로 실패했습니다:
 
@@ -124,27 +124,27 @@ public void createDirectJoin(Long userId, Long clubId) {
 
 ---
 
-### 🛠️ 해결 방법 및 기술 선택 (How)
+## 해결 방법 및 기술 선택
 
 - AOP를 활용하여 `@RedissonLock`이라는 **스텀 어노테이션 기반 락 처리 구조**를 설계했습니다.
 
-#### 핵심 아이디어
+### 핵심 아이디어
 
 - 락 처리 로직을 AOP에서 전담
 - 클럽 ID + 사용자 ID 기반으로 유일한 락 키 구성
 - 락 획득 실패 시 예외 처리 or 재시도
 - 비즈니스 메서드에서는 오직 로직만 수행 → 관심사 분리
 
-#### 기술 스택
+### 기술 스택
 
 - `Redis` + `Redisson (RReadWriteLock)`
 - Spring Boot + AOP 기반 서비스 구조
 
 ---
 
-### 🧩 구현 방식 (What)
+## 구현 방식
 
-#### 실제 로직
+### 실제 로직
 
 1. AOP Interface
 
@@ -192,7 +192,7 @@ if (isLocked && lock.isHeldByCurrentThread()) {
 
 ---
 
-### ✅ 결과 및 효과 (Impact)
+## 결과 및 효과
 
 - **중복 가입 요청 완전 차단**했습니다 !
 - 적용 전에는 7명(클럽장 포함 8명)이 가입되어야 할 자리에 16명 중 9명이 ‘과다’ 가입되었다. 9/1000 병렬 요청 중 0.9%가 과다 가입으로 실패했습니다. (전체 요청 대비 비율)
@@ -206,7 +206,7 @@ if (isLocked && lock.isHeldByCurrentThread()) {
 | 중복 요청 방지 | 미흡 | 완전 차단 |
 | 부하 테스트 결과 - 비정상 처리율 | **0.9%** | **0%** |
 
-### **📊 실제 동시성 제어 테스트**
+## **실제 동시성 제어 테스트**
 
 <details>
 <summary>Jmeter 테스트 결과 확인</summary>
@@ -225,22 +225,22 @@ if (isLocked && lock.isHeldByCurrentThread()) {
 
 ---
 
-### 💬 회고 및 개선 포인트 (Reflection)
+## 회고 및 개선 포인트 (Reflection)
 
-#### ✨ 얻은 인사이트
+### 얻은 인사이트
 
 - 단순히 `@Transactional` 만으로는 **멀티 인스턴스 환경에서의 동시성 문제를 막기 어렵다**는 것을 실전에서 체감했습니다.
 - **트랜잭션 프록시, AOP, 락의 스코프**를 정확히 이해하지 않으면 동시성 제어는 실패합니다.
 - 기술적으로 락을 "거는 것"보다, **"어디서 어떻게 걸어야 제대로 작동하는지"**가 훨씬 중요합니다.
 - AOP는 단지 코드 줄이기용이 아니라 **아예 구조의 품질을 바꾸는 핵심 수단**이 될 수 있습니다.
 
-#### 🔄 개선 가능성
+### 개선 가능성
 
 - 락 키 충돌 위험 방지를 위한 키 해시 전략 적용 고려할 수 있을 것 입니다.
 
 ---
 
-## 📌 마무리
+# 마무리
 
 - Redisson을 활용한 분산 락은 **즉시 가입과 같이 민감한 동시성 요구사항이 있는 API에서 매우 유용**하게 쓰일 수 있습니다.
 
