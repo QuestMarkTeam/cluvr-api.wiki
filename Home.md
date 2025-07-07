@@ -288,4 +288,5 @@
 
 # 7. 컨벤션
 -[Cluvr Git 컨벤션 및 PR 전략 가이드](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EC%BB%A8%EB%B2%A4%EC%85%98%5D-Cluvr-Git-%EC%BB%A8%EB%B2%A4%EC%85%98-%EB%B0%8F-PR-%EC%A0%84%EB%9E%B5-%EA%B0%80%EC%9D%B4%EB%93%9C) 
+
 -[Cluvr 코드 컨벤션 가이드](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EC%BB%A8%EB%B2%A4%EC%85%98%5D-Cluvr-%EC%BD%94%EB%93%9C-%EC%BB%A8%EB%B2%A4%EC%85%98-%EA%B0%80%EC%9D%B4%EB%93%9C)
