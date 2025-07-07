@@ -1,5 +1,3 @@
-## 🚨 Trouble Shooting (API Gateway + Cognito 연동)
-
 ### ❗ Issue #1: JWT에서 `custom:userId` 클레임이 사라짐
 
 - **현상**:  
