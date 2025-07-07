@@ -1,6 +1,6 @@
-## **🚀 문제를 들어가기 전 (Before)** 
+## ** 문제를 들어가기 전 ** 
 
-### ✅ 기능 배경: TIL 리뷰 자동화 시스템
+### 기능 배경: TIL 리뷰 자동화 시스템
 
 - 클럽의 구성원들은 클럽만의 TIL(Today I learn)을 작성하고, OpenAI API를 통해 자동으로 피드백을 받고 싶어 합니다.
 - 사용자의 요청을 수동으로 처리하는 대신, 1주일에 한 번 **배치 작업**을 통해 누적된 TIL들을 자동으로 분석하고 피드백을 생성합니다.
@@ -9,9 +9,9 @@
 ![image (11)](https://github.com/user-attachments/assets/d2afd7f6-c12f-4e89-b80a-5be3f8a0558e)
 
 
-## 💡 문제 정의 (Why)
+## 문제 정의
 
-### ✅ 초기에는 순차 처리 방식 선택
+### 초기에는 순차 처리 방식 선택
 
 - TIL 피드백의 정확성과 안정성을 고려하여, "한 TIL당 하나의 OpenAI API 호출 → 순차 저장"이라는 흐름이 가장 명확하다고 판단했습니다.
 - 이에 따라 **Spring Batch의 Chunk 기반 구조** (`Reader → Processor → Writer`)를 사용했고,
@@ -29,7 +29,7 @@
 - **System CPU 최대 사용량 60.4%** 는 해당 시점에 서버 전체에서 CPU 사용률이 급등했음을 나타내지만,
 - **Process CPU 사용량 0.377%** 는 그중 **배치 Job이 사용한 실제 CPU 자원은 거의 없었다**는 걸 보여줍니다. 이는 **내 배치 Job 자체는 거의 연산을 하지 않고 있었다**는 뜻입니다.
 
-📌 **요약하면:**
+**요약하면:**
 
 > CPU가 바빠서 느린 게 아니라, OpenAI API 응답을 기다리느라 Job이 대부분 **'놀고 있었던 것'** 입니다.
 > 
@@ -40,7 +40,7 @@
 
 ---
 
-## 🛠️ 해결 방법 & 기술 선택 (How)
+## 해결 방법 & 기술 선택
 
 - 기존 Spring Batch의 Chunk 구조는 **Reader → Processor → Writer** 순서로 동기적으로 처리되도록 설계되어 있습니다.
 - 특히, **Processor에서 처리된 결과를 Writer가 받아 저장하는 흐름이 순차적**이기 때문에,
@@ -50,9 +50,9 @@ Writer 내부에서 비동기 호출과 DB 업데이트를 병렬로 수행하�
 
 ---
 
-## ♻️ 구현 방식 요약 (What)
+## 구현 방식 요약 
 
-### 🔔 핵심 설계
+### 핵심 설계
 
 | 처리 단계 | 설명 |
 | --- | --- |
@@ -63,7 +63,7 @@ Writer 내부에서 비동기 호출과 DB 업데이트를 병렬로 수행하�
 | 실패 처리 | API 호출 실패 시 기본값 설정 후 DB 업데이트 |
 | 동기화 방식 | `CompletableFuture.allOf()`로 모든 비동기 작업이 완료될 때까지 블로킹 대기 |
 
-### ✅ Chunk size = 10 설정
+### Chunk size = 10 설정
 
 - `Reader`는 한 번에 10개의 리뷰 요청을 읽고, 
 - `Processor`는 제거 → 모든 OpenAI API 호출과 DB 저장 로직은 **Writer에서 수행**했습니다.
@@ -71,7 +71,7 @@ Writer 내부에서 비동기 호출과 DB 업데이트를 병렬로 수행하�
 
 ---
 
-### ✅ 구조 흐름
+### 구조 흐름
 
 ```java
 @Override
@@ -110,7 +110,7 @@ public void write(Chunk<? extends ReviewRequestDto> chunk) throws Exception {
 
 ---
 
-### 🧠 구조 변화 요약
+### 구조 변화 요약
 
 | 항목 | 개선 전 | 개선 후 |
 | --- | --- | --- |
@@ -119,9 +119,9 @@ public void write(Chunk<? extends ReviewRequestDto> chunk) throws Exception {
 | 처리 방식 | 순차 처리 | **Chunk 단위 병렬 처리** |
 | 병렬 단위 | 없음 | 10건 단위 병렬 처리 |
 
-## 🎯 결과 및 효과 (Impact)
+## 결과 및 효과 (Impact)
 
-### ✅ 개선 효과
+### 개선 효과
 
 - 기존 구조는 **순차 처리 (100건 → 100번 API 호출 → 100번 DB 저장)** 했습니다.
 - 개선된 구조는 **Chunk 단위로 묶어 10건씩 병렬 처리**했습니다. 
@@ -135,7 +135,7 @@ public void write(Chunk<? extends ReviewRequestDto> chunk) throws Exception {
 | **Process CPU 사용량** | 0.377% | 0.377% | 🟰 **동일** |
 | **TPS (처리 속도)** | 0.6건/초 | 3.7건/초 | 🔼 **약 6.2배 증가** |
 
-### 📌 분석 요약
+### 분석 요약
 
 - 1️⃣ **처리 시간 및 효율성 개선** 
     - 병렬 처리 도입으로 전체 처리 시간이 **167초 → 25.7초**로 **대폭 단축**되었고,
@@ -166,7 +166,7 @@ public void write(Chunk<? extends ReviewRequestDto> chunk) throws Exception {
 
 ---
 
-### ✅ 결론
+### 결론
 
 - 병렬 처리 방식은 **API 호출 병목을 효과적으로 해결**했으며,
 - **처리 성능, 자원 효율성, TPS 모든 측면에서 우수한 개선 효과**를 보였습니다.
@@ -174,7 +174,7 @@ public void write(Chunk<? extends ReviewRequestDto> chunk) throws Exception {
 
 ---
 
-## 💡 문제 정의 (Why) – 2차 개선 배경
+## 문제 정의 – 2차 개선 배경
 
 > **“Chunk 10 기반 병렬 처리 구조, 정말 최선일까?”**
 
@@ -187,7 +187,7 @@ public void write(Chunk<? extends ReviewRequestDto> chunk) throws Exception {
 
 ---
 
-### ✅ Chunk 기반 병렬 처리의 구조적 한계
+### Chunk 기반 병렬 처리의 구조적 한계
 
 | 문제 | 설명 |
 | --- | --- |
@@ -200,9 +200,9 @@ public void write(Chunk<? extends ReviewRequestDto> chunk) throws Exception {
 
 ---
 
-## 🛠️ 해결 방법 & 기술 선택 (How)
+## 해결 방법 & 기술 선택
 
-### 🔔 구조적 일관성을 회복하자 → **Tasklet 전환**
+### 구조적 일관성을 회복하자 → **Tasklet 전환**
 
 - 비동기 처리를 자연스럽게 녹여내고, 명확한 흐름과 예외 제어를 유지하려면, **Chunk 기반 구조 대신 Tasklet 기반 단일 흐름 처리**가 더 적합하다고 판단했습니다.
 
@@ -232,7 +232,7 @@ public void write(Chunk<? extends ReviewRequestDto> chunk) throws Exception {
 
 ---
 
-### ✅ Tasklet 구조 선택 이유
+### Tasklet 구조 선택 이유
 
 - **비동기 병렬 처리를 위한 최적화된 설계** 가 가능합니다.
 - **작업 흐름을 개발자가 제어 가능** 가 가능합니다.
@@ -242,20 +242,20 @@ public void write(Chunk<? extends ReviewRequestDto> chunk) throws Exception {
 
 ---
 
-## ♻️ 구현 방식 요약 (What)
+## 구현 방식 요약 
 
-### 💡 핵심 설계
+### 핵심 설계
 
 | 단계 | 처리 내용 |
 | --- | --- |
-| 📥 TIL 조회 | `TilReviewRepository.findAllByReviewedIsFalse()`를 통해 리뷰되지 않은 TIL 목록 조회 |
-| ⚙️ 병렬 실행 | `Flux.fromIterable()`로 TIL 리스트를 스트림화하여 OpenAI API 호출을 병렬 처리 (`flatMap`, concurrency=10) |
-| 🧠 응답 처리 | `doOnNext()`에서 응답값을 DTO에 매핑 (`feedback`, `summary`, `score`) |
-| 🚨 예외 처리 | `onErrorResume()`으로 OpenAI 호출 실패 시 fallback 데이터 설정 후 저장 시도 |
-| 💾 DB 저장 | `updateToDb()` 내부에서 `JPA findById → 값 수정 → save()` 방식으로 영속성 컨텍스트에 반영 |
-| 🔐 트랜잭션 | `@Transactional`로 전체 Tasklet 처리 단위의 원자성 보장 |
+| TIL 조회 | `TilReviewRepository.findAllByReviewedIsFalse()`를 통해 리뷰되지 않은 TIL 목록 조회 |
+| 병렬 실행 | `Flux.fromIterable()`로 TIL 리스트를 스트림화하여 OpenAI API 호출을 병렬 처리 (`flatMap`, concurrency=10) |
+| 응답 처리 | `doOnNext()`에서 응답값을 DTO에 매핑 (`feedback`, `summary`, `score`) |
+| 예외 처리 | `onErrorResume()`으로 OpenAI 호출 실패 시 fallback 데이터 설정 후 저장 시도 |
+| DB 저장 | `updateToDb()` 내부에서 `JPA findById → 값 수정 → save()` 방식으로 영속성 컨텍스트에 반영 |
+| 트랜잭션 | `@Transactional`로 전체 Tasklet 처리 단위의 원자성 보장 |
 
-### ⭐ 핵심 로직
+### 핵심 로직
 
 <details> <summary>핵심 비즈니스 로직</summary>
 
@@ -319,7 +319,7 @@ public class ReviewRequestTasklet implements Tasklet {
 
 ---
 
-## 🎯 결과 및 효과 (Impact)
+## 결과 및 효과
 
 - **성능 병목의 본질**은 OpenAI API 호출의 **대기 시간**이었으며, CPU는 대부분 유휴 상태였습니다.
 - `Chunk 10`을 통해 **병렬화 효과**를 얻었지만, `Writer` 구조 내의 비동기 처리와 충돌되는 부분이 있었고, 구조상 부자연스러움이 존재했습니다.
@@ -333,7 +333,7 @@ public class ReviewRequestTasklet implements Tasklet {
 | **Process CPU 사용량** | 0.377% | 0.377% | **2.6%** | **590% 증가** | **590% 증가** |
 | **TPS (처리 속도)** | 0.6건/초 | 3.7건/초 | **5.5건/초** | **8.3배 증가** | **6.2배 증가** |
 
-### 📌 분석 요약
+### 분석 요약
 
 - 1️⃣ **처리 시간 및 효율성 개선**
     - 기존 완전 순차 처리에서 Tasklet 기반 비동기 병렬 처리로 전환하며,
@@ -372,7 +372,7 @@ public class ReviewRequestTasklet implements Tasklet {
 
 ---
 
-## 🚀 결론
+## 결론
 
 - Chunk 구조 도입으로 병렬 처리의 효과를 경험했지만,
     
