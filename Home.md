@@ -19,8 +19,11 @@
 # 2. 전체 구조 및 탐색 가이드
 
 ## 1) 서비스 플로우 (유저 플로우)
+
 <details> <summary> 서비스 플로우 다이어그램</summary>
+
 ![시스템 플로우](https://github.com/user-attachments/assets/049c24c1-16a0-40b3-9b23-e756ed906bee)
+
 </details>
 
 ## 2) 클래스 다이어그램
