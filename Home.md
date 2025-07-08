@@ -242,6 +242,10 @@
 
 ### (2) Git Convention
 
+(2) Git Convention
+[Cluvr Git Convention, PR Strategy Guide](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EC%BB%A8%EB%B2%A4%EC%85%98%5D-Cluvr-Git-%EC%BB%A8%EB%B2%A4%EC%85%98-%EB%B0%8F-PR-%EC%A0%84%EB%9E%B5-%EA%B0%80%EC%9D%B4%EB%93%9C)
+
+## 3. 도메인 개요 및 주요 기능 정리
 - [인증인가- Auth 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EC%9D%B8%EC%A6%9D-%EC%9D%B8%EA%B0%80(Auth)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
 - [유저- User 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EC%9C%A0%EC%A0%80(User)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
 - [재화- Gem 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-GEM-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
