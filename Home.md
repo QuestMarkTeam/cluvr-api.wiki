@@ -242,7 +242,6 @@
 
 ### (2) Git Convention
 
-(2) Git Convention
 [Cluvr Git Convention, PR Strategy Guide](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EC%BB%A8%EB%B2%A4%EC%85%98%5D-Cluvr-Git-%EC%BB%A8%EB%B2%A4%EC%85%98-%EB%B0%8F-PR-%EC%A0%84%EB%9E%B5-%EA%B0%80%EC%9D%B4%EB%93%9C)
 
 ## 3. 도메인 개요 및 주요 기능 정리
