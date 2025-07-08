@@ -127,7 +127,7 @@
 
 </details>
 
-<details> <summary> Notice </summary>
+<details> <summary> <b>Notice</b> </summary>
 
 ![Notice](https://github.com/user-attachments/assets/41c0c8ba-2c2e-418a-bf5d-b11704bc3632)
 
@@ -141,7 +141,7 @@
 
 </details>
 
-<details> <summary> Gem / Clover </summary>
+<details> <summary> <b>Gem / Clover</b> </summary>
 
 ![포인트 및 내공](https://github.com/user-attachments/assets/a6347fb0-9d96-4e50-863c-986bf8c8b17f)
 
@@ -172,11 +172,11 @@
 
 ## 3) API 명세서
 
-－ 추후 포스트맨이나 Swagger 링크 첨부
+－ https://documenter.getpostman.com/view/45603497/2sB2x8DqVq
 
 ## 4) 도메인 모델 및 ERD
 
-<details> <summary> ERD Diagram </summary>
+<details> <summary> <b>ERD Diagram</b> </summary>
 
 - ERD 링크: [(cluvr.dbdiagram.io)](https://dbdiagram.io/d/cluvr-686734f9f413ba350838f022)
 
@@ -242,32 +242,26 @@
 
 ### (2) Git Convention
 
-- [Cluvr Git Convention, PR Strategy Guide](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EC%BB%A8%EB%B2%A4%EC%85%98%5D-Cluvr-Git-%EC%BB%A8%EB%B2%A4%EC%85%98-%EB%B0%8F-PR-%EC%A0%84%EB%9E%B5-%EA%B0%80%EC%9D%B4%EB%93%9C)
-
-# 3. 도메인 개요 및 주요 기능 정리
-
-- [Application Form 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EB%AC%B8%EC%A0%9C-%EC%96%91%EC%8B%9D-%EB%B0%8F-%EA%B0%80%EC%9E%85-%EC%96%91%EC%8B%9D(ApplicationForm)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
-- [Auth 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EC%9D%B8%EC%A6%9D-%EC%9D%B8%EA%B0%80(Auth)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
-- [Board 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EA%B2%8C%EC%8B%9C%EA%B8%80(board)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
-- [Clover 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-CLOVER--%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
-- [Club 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%ED%81%B4%EB%9F%BD(Club)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
-- [Gem 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-GEM-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
-- [Join Request](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%ED%81%B4%EB%9F%BD-%EA%B0%80%EC%9E%85(Join-Request)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
-- [Notice 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%ED%81%B4%EB%9F%BD-%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD(Notice)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
-- [Payment 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EA%B2%B0%EC%A0%9C(Payment)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
-- [Reaction 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EB%A6%AC%EC%95%A1%EC%85%98(Reaction)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
-- [Reply 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EB%8C%93%EA%B8%80(reply-&-replyChildren)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
-- [TIL 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%ED%81%B4%EB%9F%BD-TIL(Today%E2%80%90I%E2%80%90Learn)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
-- [TIL Review 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%ED%81%B4%EB%9F%BD-TIL-Review-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
-- [User 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EC%9C%A0%EC%A0%80(User)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
-
-
+- [인증인가- Auth 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EC%9D%B8%EC%A6%9D-%EC%9D%B8%EA%B0%80(Auth)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
+- [유저- User 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EC%9C%A0%EC%A0%80(User)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
+- [재화- Gem 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-GEM-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
+- [결제- Payment 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EA%B2%B0%EC%A0%9C(Payment)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
+- [내공- Clover 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-CLOVER--%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
+- [클럽- Club 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%ED%81%B4%EB%9F%BD(Club)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
+- [클럽- Application Form 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EB%AC%B8%EC%A0%9C-%EC%96%91%EC%8B%9D-%EB%B0%8F-%EA%B0%80%EC%9E%85-%EC%96%91%EC%8B%9D(ApplicationForm)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
+- [클럽- Join Request 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%ED%81%B4%EB%9F%BD-%EA%B0%80%EC%9E%85(Join-Request)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
+- [클럽- Notice 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%ED%81%B4%EB%9F%BD-%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD(Notice)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
+- [클럽- TIL 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%ED%81%B4%EB%9F%BD-TIL(Today%E2%80%90I%E2%80%90Learn)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
+- [클럽- TIL Review 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%ED%81%B4%EB%9F%BD-TIL-Review-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
+- [커뮤니티- Board 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EA%B2%8C%EC%8B%9C%EA%B8%80(board)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
+- [커뮤니티- Reply 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EB%8C%93%EA%B8%80(reply-&-replyChildren)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
+- [커뮤니티- Reaction 도메인](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EB%8A%A5%5D-%EB%A6%AC%EC%95%A1%EC%85%98(Reaction)-%EB%8F%84%EB%A9%94%EC%9D%B8-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5-%EC%A0%95%EB%A6%AC)
 
 # 4. 비즈니스 규칙 (Business Rule)
 
+- (추후 앱에 대한 비즈니스 규칙을 추가할 예정입니다.)
 
 # 5. 기술적 의사 결정 및 성능 개선 사례
-
 
 ## 기술적 의사결정
 - [CI/CD 구조 개선 정리](https://github.com/QuestMarkTeam/cluvr-api/wiki/%5B%EA%B8%B0%EC%88%A0%EC%A0%81-%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95%5D-CI-CD-%EA%B5%AC%EC%A1%B0-%EA%B0%9C%EC%84%A0-%EC%A0%95%EB%A6%AC)
